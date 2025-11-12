@@ -1,0 +1,17 @@
+<nav class="bg-gray-800 text-white p-4 flex justify-between items-center">
+  <div>
+    <a href="/tasks" class="text-lg font-bold">My Tasks</a>
+    <% if (currentUser && currentUser.role === "admin") { %>
+      <a href="/tasks?all=1" class="ml-4">All Tasks</a>
+    <% } %>
+  </div>
+  <div>
+    <% if (currentUser) { %>
+      <span class="mr-4">Hi, <%= currentUser.username %></span>
+      <a href="/logout" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">Logout</a>
+    <% } else { %>
+      <a href="/login" class="mr-4">Login</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </div>
+</nav>

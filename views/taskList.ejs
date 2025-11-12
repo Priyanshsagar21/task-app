@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tasks</title>
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <%- include('partials/navbar') %>
+  <div class="container mx-auto mt-8">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold">Tasks</h2>
+      <a href="/tasks/new" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">+ Add Task</a>
+    </div>
+    <div class="bg-white shadow-md rounded my-6">
+      <table class="min-w-full leading-normal">
+        <thead>
+          <tr>
+            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Title</th>
+            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Category</th>
+            <% if (currentUser.role === 'admin' && tasks.some(t => t.user)) { %>
+              <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">User</th>
+            <% } %>
+            <th class="px-5 py-3 border-b-2 border-gray-200 bg-gray-100"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% tasks.forEach(t => { %>
+            <tr>
+              <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
+                <p class="text-gray-900 whitespace-no-wrap"><%= t.title %></p>
+              </td>
+              <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
+                <span class="relative inline-block px-3 py-1 font-semibold text-green-900 leading-tight">
+                  <span aria-hidden class="absolute inset-0 bg-green-200 opacity-50 rounded-full"></span>
+                  <span class="relative"><%= t.status %></span>
+                </span>
+              </td>
+              <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
+                <p class="text-gray-900 whitespace-no-wrap"><%= t.category ? t.category.name : 'N/A' %></p>
+              </td>
+              <% if (currentUser.role === 'admin' && tasks.some(task => task.user)) { %>
+                <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm">
+                  <p class="text-gray-900 whitespace-no-wrap"><%= t.user ? t.user.username : 'N/A' %></p>
+                </td>
+              <% } %>
+              <td class="px-5 py-5 border-b border-gray-200 bg-white text-sm text-right">
+                <a href="/tasks/edit/<%= t._id %>" class="text-indigo-600 hover:text-indigo-900">Edit</a>
+                <form method="post" action="/tasks/delete/<%= t._id %>" class="inline-block ml-2">
+                  <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if (currentUser && currentUser.role === "admin") { %>
+      <div class="w-full max-w-xs mt-8">
+        <h4 class="font-bold mb-2">Add Category</h4>
+        <form method="post" action="/categories" class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+          <div class="mb-4">
+            <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
+              Category Name
+            </label>
+            <input class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" id="name" name="name" type="text" placeholder="Category name" required>
+          </div>
+          <button class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline" type="submit">
+            Add
+          </button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
